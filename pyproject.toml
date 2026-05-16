@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcm-dataops"
+version = "0.1.0"
+description = "Mathematical modeling data consistency and evidence-chain system."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "typer>=0.12,<1.0",
+  "pandas>=2.2,<3.0",
+  "PyYAML>=6.0,<7.0",
+  "matplotlib>=3.8,<4.0",
+  "openpyxl>=3.1,<4.0",
+  "xlrd>=2.0,<3.0",
+  "bcrypt>=4.1,<5.0",
+  "PyJWT>=2.8,<3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<9.0"]
+
+[project.scripts]
+mcmops = "mcm_dataops.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
